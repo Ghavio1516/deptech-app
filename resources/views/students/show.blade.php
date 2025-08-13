@@ -8,7 +8,17 @@
     <div>
         <h2 class="text-xl font-semibold">Data Siswa</h2>
         <p><strong>Nama:</strong> {{ $student->full_name }}</p>
+        <p><strong>Nomor HP:</strong> {{ $student->phone }}</p>
+        <p><strong>NIS:</strong> {{ $student->nis }}</p>
+        <p><strong>Alamat:</strong> {{ $student->address }}</p>
         <p><strong>Jenis Kelamin:</strong> {{ $student->gender == 'L' ? 'Laki-laki' : 'Perempuan' }}</p>
+        
+        @if($student->photo_path)
+            <p><strong>Foto:</strong></p>
+            <img src="{{ asset('storage/' . $student->photo_path) }}" alt="Foto Siswa" class="w-32 h-32 object-cover mt-2">
+        @else
+            <p><strong>Foto:</strong> Tidak ada foto yang diunggah.</p>
+        @endif
     </div>
 
     <h2 class="text-xl font-semibold mt-4">Ekstrakurikuler yang Diikuti</h2>
