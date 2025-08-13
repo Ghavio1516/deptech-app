@@ -40,12 +40,10 @@ class ProfileController extends Controller
 
         // Jika password baru diisi, update password
         if ($request->filled('password')) {
-            // Validasi password baru
             $request->validate([
                 'password' => 'required|string|confirmed|min:8',
             ]);
 
-            // Update password
             $user->update([
                 'password' => bcrypt($request->password),
             ]);

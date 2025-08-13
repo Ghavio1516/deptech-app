@@ -11,10 +11,8 @@ use Illuminate\Support\Facades\Auth;
 
 class RegisteredUserController extends Controller
 {
-    // Menampilkan form registrasi
     public function create()
     {
-        // Jika sudah login, arahkan ke dashboard
         if (Auth::check()) {
             return redirect()->route('dashboard');
         }
@@ -22,10 +20,8 @@ class RegisteredUserController extends Controller
         return view('auth.register');
     }
 
-    // Menyimpan registrasi user baru
     public function store(Request $request)
     {
-        // Validasi input
         $request->validate([
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
@@ -33,7 +29,6 @@ class RegisteredUserController extends Controller
             'password' => 'required|string|confirmed|min:8',
         ]);
 
-        // Menyimpan user baru ke database
         User::create([
             'first_name' => $request->first_name,
             'last_name' => $request->last_name,
